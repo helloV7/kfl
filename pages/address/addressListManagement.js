@@ -9,7 +9,8 @@ Page({
    */
   data: {
     sel_icon: sel_icon,
-    unsel_icon: unsel_icon
+    unsel_icon: unsel_icon,
+    showDialog:false
   },
 
   /**
@@ -66,5 +67,20 @@ Page({
    */
   onShareAppMessage: function () {
 
+  },
+  onItemDelClick(e){
+      this.setData({
+        showDialog:true
+      })
+  },
+  onDelComfirm(e){
+    this.setData({
+      showDialog: false
+    })
+  },
+  onDelCancel(e){
+    this.setData({
+      showDialog:false
+    })
   }
 })
