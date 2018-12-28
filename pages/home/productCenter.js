@@ -8,9 +8,10 @@ Page({
    */
   data: {
     tabs:[],
-    currentTab:0,
+    currentTypeIndex:0,
     productList:[],
-    page:1
+    page:1,
+    showSearchPage:false
   },
 
   /**
@@ -103,10 +104,9 @@ Page({
       if (this.data.tabs.length == 0) {
         return
       }
-      let cuTab = this.data.tabs[this.data.currentTab]
+      let cuTab = this.data.tabs[this.data.currentTypeIndex]
 
-      console.log(this.data.tabs)
-      console.log(this.data.currentTab)
+
       api.request({
         url: "PRODUCT_LIST_OF_TYPE",
         method: "GET",
@@ -138,9 +138,9 @@ Page({
     
   },
   onTabClick(e){
-    var index = e.detail.index
+    var index = e.currentTarget.dataset.index
     this.setData({
-      currentTab:index
+      currentTypeIndex:index
     })
     this._getProductList(true)
   },
@@ -151,7 +151,13 @@ Page({
       url: '/pages/product/productDetail?id='+id,
     })
   },
-  next(){
+  loadmore(){
     this._getProductList(false)
-  }
+  }, 
+  searchViewClick(e) {
+    wx.navigateTo({
+      url: '/pages/home/productCenterSearch',
+    })
+  },
+  
 })
