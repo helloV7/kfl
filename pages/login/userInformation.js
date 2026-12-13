@@ -93,6 +93,7 @@ Page({
     cos = new COS({
       // ForcePathStyle: true, // 如果使用了很多存储桶，可以通过打开后缀式，减少配置白名单域名数量，请求时会用地域域名
       getAuthorization: function (options, callback) {
+        // NOTE: 严禁在小程序前端硬编码永久 SecretId/SecretKey，请改用下方服务端临时密钥接口 (GET_COS_SIGN)
         var authorization = COS.getAuthorization({
           SecretId: 'YOUR_TENCENT_COS_SECRET_ID',
           SecretKey: 'YOUR_TENCENT_COS_SECRET_KEY',
